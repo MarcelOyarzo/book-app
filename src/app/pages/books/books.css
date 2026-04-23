@@ -1,0 +1,36 @@
+.container {
+  max-width: 600px;
+  margin: auto;
+  font-family: Arial;
+}
+
+.form input {
+  margin: 5px;
+  padding: 5px;
+}
+
+.book-card {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+  background: #f9f9f9;
+}
+
+.book-card h3 {
+  margin: 0;
+}
+
+.book-card input {
+  margin-top: 5px;
+}
+
+.actions {
+  margin-top: 10px;
+}
+
+button {
+  margin: 3px;
+  padding: 5px 10px;
+  cursor: pointer;
+}

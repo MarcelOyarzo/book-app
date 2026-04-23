@@ -1,0 +1,24 @@
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <p class="auth-title">Skapa konto</p>
+    <p class="auth-sub">Kom igång på en minut</p>
+
+    <div class="field">
+      <label>Användarnamn</label>
+      <input class="input" [(ngModel)]="username" type="text" placeholder="välj ett användarnamn">
+    </div>
+
+    <div class="field">
+      <label>Lösenord</label>
+      <input class="input" [(ngModel)]="password" type="password" placeholder="••••••••">
+    </div>
+
+    <button type="button" class="btn btn-primary w-full" (click)="register()">
+      Registrera
+    </button>
+
+    <p class="auth-link">
+      Har du ett konto? <a routerLink="/">Logga in här</a>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,59 @@
+<!-- Navbar – visas BARA när inloggad -->
+<nav class="navbar" *ngIf="isLoggedIn()">
+  <a class="navbar-brand" routerLink="/books">
+    <i class="fa-solid fa-book"></i>
+    <span>BookApp</span>
+  </a>
+
+  <ul class="nav-links">
+    <li>
+      <a class="nav-link" routerLink="/books" routerLinkActive="active">
+        <i class="fa-solid fa-book-open"></i>
+        <span>Böcker</span>
+      </a>
+    </li>
+    <li>
+      <a class="nav-link" routerLink="/quotes" routerLinkActive="active">
+        <i class="fa-solid fa-quote-left"></i>
+        <span>Mina citat</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="nav-actions">
+    <button type="button" class="btn btn-ghost btn-icon theme-toggle"
+      (click)="toggleTheme()"
+      [title]="isDark ? 'Ljust läge' : 'Mörkt läge'">
+      <i class="fa-solid" [ngClass]="isDark ? 'fa-sun' : 'fa-moon'"></i>
+    </button>
+    <button type="button" class="btn btn-ghost btn-sm desktop-only" (click)="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      <span>Logga ut</span>
+    </button>
+    <button type="button" class="hamburger btn btn-ghost btn-icon"
+      (click)="menuOpen = !menuOpen">
+      <i class="fa-solid" [ngClass]="menuOpen ? 'fa-xmark' : 'fa-bars'"></i>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" [class.open]="menuOpen" *ngIf="isLoggedIn()">
+  <a class="mobile-link" routerLink="/books" routerLinkActive="active"
+    (click)="menuOpen = false">
+    <i class="fa-solid fa-book-open"></i> Böcker
+  </a>
+  <a class="mobile-link" routerLink="/quotes" routerLinkActive="active"
+    (click)="menuOpen = false">
+    <i class="fa-solid fa-quote-left"></i> Mina citat
+  </a>
+  <hr class="mobile-divider">
+  <button type="button" class="mobile-link" (click)="toggleTheme(); menuOpen = false">
+    <i class="fa-solid" [ngClass]="isDark ? 'fa-sun' : 'fa-moon'"></i>
+    {{ isDark ? 'Ljust läge' : 'Mörkt läge' }}
+  </button>
+  <button type="button" class="mobile-link danger" (click)="logout()">
+    <i class="fa-solid fa-right-from-bracket"></i> Logga ut
+  </button>
+</div>
+
+<router-outlet></router-outlet>

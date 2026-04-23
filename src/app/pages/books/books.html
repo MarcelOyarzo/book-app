@@ -1,0 +1,47 @@
+<div class="page">
+
+  <div class="page-header">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <h1 class="page-title"><i class="fa fa-book"></i> Böcker</h1>
+      <span class="badge">{{ books.length }} böcker</span>
+    </div>
+    <a routerLink="/books/add" class="btn btn-primary">
+      <i class="fa fa-plus"></i> Lägg till ny bok
+    </a>
+  </div>
+
+  <!-- Tom lista -->
+  <div class="empty" *ngIf="books.length === 0">
+    <i class="fa fa-book-open"></i>
+    <p>Inga böcker ännu. Lägg till din första!</p>
+  </div>
+
+  <!-- Bokkort -->
+  <div class="grid">
+    <div class="card" *ngFor="let book of books">
+      <div class="card-body">
+        <div style="font-weight: 600; font-size: 15px; margin-bottom: 4px;">
+          {{ book.title }}
+        </div>
+        <div style="color: var(--text-muted); font-size: 13px; margin-bottom: 4px;">
+          <i class="fa fa-user" style="opacity:0.5;"></i> {{ book.author }}
+        </div>
+        <div>
+          <span class="badge">
+            <i class="fa fa-calendar" style="opacity:0.5;"></i>
+            {{ book.publishedDate | date:'yyyy-MM-dd' }}
+          </span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <a [routerLink]="['/books/edit', book.id]" class="btn btn-sm">
+          <i class="fa fa-edit"></i> Redigera
+        </a>
+        <button class="btn btn-sm btn-danger-ghost" (click)="deleteBook(book.id)">
+          <i class="fa fa-trash"></i> Radera
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

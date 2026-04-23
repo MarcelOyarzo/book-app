@@ -1,0 +1,41 @@
+<div class="page">
+
+  <div class="page-header">
+    <h1 class="page-title">{{ isEditMode ? 'Redigera bok' : 'Lägg till ny bok' }}</h1>
+  </div>
+
+  <div class="card" style="margin-bottom: 24px;">
+    <div class="card-body">
+
+      <label>Titel</label>
+      <div class="input-row">
+        <input class="input" [(ngModel)]="book.title" name="title"
+               placeholder="Bokens titel...">
+      </div>
+
+      <label style="margin-top: 12px;">Författare</label>
+      <div class="input-row">
+        <input class="input" [(ngModel)]="book.author" name="author"
+               placeholder="Författarens namn...">
+      </div>
+
+      <label style="margin-top: 12px;">Publiceringsdatum</label>
+      <div class="input-row">
+        <input type="date" class="input" [(ngModel)]="book.publishedDate"
+               name="publishedDate">
+        <button type="button" class="btn btn-primary" (click)="submit()">
+          <i class="fa-solid fa-{{ isEditMode ? 'check' : 'plus' }}"></i>
+          {{ isEditMode ? 'Spara' : 'Lägg till' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="list" *ngIf="!isEditMode">
+    <button type="button" class="btn btn-ghost" (click)="cancel()">
+      <i class="fa-solid fa-arrow-left"></i> Tillbaka
+    </button>
+  </div>
+
+</div>
